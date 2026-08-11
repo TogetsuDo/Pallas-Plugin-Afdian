@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.1.11
 
 - feat(logging): 补充订单入账、群额度绑定与额度设置业务事件日志
 
