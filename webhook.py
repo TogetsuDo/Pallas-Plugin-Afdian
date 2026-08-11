@@ -60,8 +60,8 @@ def register_webhook(app: FastAPI) -> None:
             logger.info(
                 format_plugin_event(
                     "afdian_order",
-                    f"Order [{order_id}] credited [{credits}] credits to user [{user_id}] "
-                    f"(amount={normalize_money_key(amount)})",
+                    f"Order [{order_id}] credited [{credits}] credits to user [{user_id}], "
+                    f"amount [{normalize_money_key(amount)}]",
                 )
             )
         return _ok()
