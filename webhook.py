@@ -5,6 +5,8 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Query, Request
 from nonebot import logger
 
+from pallas.api.logging import format_plugin_event
+
 from .config import get_config, is_ready, plan_amount_credits, plan_credits
 from .money import normalize_money_key, resolve_order_credits
 from .store import grant_order, parse_qq_from_remark, skip_order
@@ -56,11 +58,11 @@ def register_webhook(app: FastAPI) -> None:
         )
         if await grant_order(user_id, credits, order_id):
             logger.info(
-                "Afdian 订单入账 order={} qq={} credits={} amount={}",
-                order_id,
-                user_id,
-                credits,
-                normalize_money_key(amount),
+                format_plugin_event(
+                    "afdian_order",
+                    f"Order [{order_id}] credited [{credits}] credits to user [{user_id}] "
+                    f"(amount={normalize_money_key(amount)})",
+                )
             )
         return _ok()
 

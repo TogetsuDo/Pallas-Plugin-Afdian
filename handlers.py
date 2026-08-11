@@ -11,6 +11,7 @@ from pallas.api.commands import (
     bind_alias_handlers,
     message_command,
 )
+from pallas.api.logging import format_plugin_event
 from pallas.api.platform import try_acquire_group_broadcast_slot
 
 from .api import format_balance_text
@@ -119,7 +120,12 @@ async def handle_group_bind(context: PluginHandlerContext) -> None:
     if credit_balance(actor_id) < 1 and not ever_had_credits(actor_id):
         await context.finish("请先获得额外额度后再绑定。")
     await bind_group(group_id, actor_id)
-    logger.info("Afdian group billing bound group={} owner={}", group_id, actor_id)
+    logger.info(
+        format_plugin_event(
+            "afdian_bind",
+            f"Bot [{context.bot.self_id}] bound group [{group_id}] shared billing to user [{actor_id}]",
+        )
+    )
     await context.finish(f"已绑定本群共享额度至 QQ {actor_id}。")
 
 
@@ -144,6 +150,12 @@ async def handle_group_admin_bind(context: PluginHandlerContext) -> None:
     if not group_uses_shared_billing(group_id):
         await context.finish("该群未启用共享额度。")
     await bind_group(group_id, owner_id)
+    logger.info(
+        format_plugin_event(
+            "afdian_bind",
+            f"Bot [{context.bot.self_id}] bound group [{group_id}] shared billing to user [{owner_id}]",
+        )
+    )
     await context.finish(f"已将群 {group_id} 绑定到 QQ {owner_id}。")
 
 
@@ -176,6 +188,12 @@ async def handle_user_quota_set(context: PluginHandlerContext) -> None:
     except ValueError:
         await context.finish("额度须为整数。")
     await admin_set_balance(int(args[0]), balance)
+    logger.info(
+        format_plugin_event(
+            "afdian_quota_set",
+            f"Bot [{context.bot.self_id}] set the extra quota of user [{args[0]}] to {balance}",
+        )
+    )
     await context.finish(f"已设置 QQ {args[0]} 的额外额度为 {balance} 次。")
 
 
