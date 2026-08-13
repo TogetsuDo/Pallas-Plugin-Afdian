@@ -23,9 +23,9 @@ def migrate_draw_data() -> None:
                 continue
         try:
             copy2(source, destination)
-            logger.info("已迁移 draw Afdian 数据文件: {}", filename)
+            logger.info("已迁移 draw Afdian 数据文件：[{}]", filename)
         except OSError as error:
-            logger.warning("迁移 draw Afdian 数据文件失败 {}: {}", filename, error)
+            logger.warning("迁移 draw Afdian 数据文件失败：[{}]：{}", filename, error)
 
 
 def setup_afdian_runtime() -> None:

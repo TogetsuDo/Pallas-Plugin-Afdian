@@ -30,7 +30,7 @@ def register_webhook(app: FastAPI) -> None:
         try:
             body: Any = await request.json()
         except Exception:
-            logger.warning("Afdian webhook 非 JSON 请求体")
+            logger.warning("Afdian webhook received a non-JSON request body")
             return _ok()
         data = body.get("data") if isinstance(body, dict) else None
         order = (
@@ -43,12 +43,13 @@ def register_webhook(app: FastAPI) -> None:
         order_id = str(order.get("out_trade_no") or "").strip()
         if not order_id or int(order.get("status") or 0) != 2:
             return _ok()
+        amount = str(order.get("total_amount") or order.get("show_amount") or "")
+        logger.info("收到 Afdian 订单回调，订单 [{}]、金额 [{}]", order_id, amount)
         user_id = parse_qq_from_remark(str(order.get("remark") or ""))
         if user_id is None:
             await skip_order(order_id)
-            logger.warning("Afdian 订单 {} 未包含有效 QQ", order_id)
+            logger.warning("Afdian order [{}] does not contain a valid QQ", order_id)
             return _ok()
-        amount = str(order.get("total_amount") or order.get("show_amount") or "")
         credits = resolve_order_credits(
             str(order.get("plan_id") or ""),
             amount,
@@ -64,6 +65,8 @@ def register_webhook(app: FastAPI) -> None:
                     f"amount [{normalize_money_key(amount)}]",
                 )
             )
+        else:
+            logger.warning("Duplicate or invalid Afdian order [{}] ignored", order_id)
         return _ok()
 
     app.post("/afdian/webhook")(handle)

@@ -60,10 +60,10 @@ async def _promo_image_segment(path: Path) -> MessageSegment | None:
     try:
         raw = await asyncio.to_thread(path.read_bytes)
     except OSError as error:
-        logger.warning("爱发电宣传图读取失败 path={} err={}", path, error)
+        logger.warning("Failed to read promo image at [{}]: [{}]", path, error)
         return None
     if not raw:
-        logger.warning("爱发电宣传图为空 path={}", path)
+        logger.warning("Promo image is empty at [{}]", path)
         return None
     return MessageSegment.image(raw)
 
@@ -82,7 +82,7 @@ async def handle_promo(context: PluginHandlerContext) -> None:
         if segment is not None:
             message += segment
         else:
-            logger.warning("爱发电宣传图未能发送 path={}", local_image)
+            logger.warning("Failed to send promo image from [{}]", local_image)
     elif config.pallas_afdian_promo_image_url.strip():
         message += MessageSegment.image(config.pallas_afdian_promo_image_url.strip())
     page = config.pallas_afdian_promo_page_url.strip()
