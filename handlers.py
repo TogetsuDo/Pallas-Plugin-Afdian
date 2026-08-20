@@ -18,7 +18,6 @@ from .api import format_balance_text
 from .config import get_config, resolve_promo_image_path
 from .group_billing import (
     bind_group,
-    group_billing_is_shared,
     group_billing_owner,
     group_uses_shared_billing,
     resolve_billing_user_id,
@@ -99,12 +98,12 @@ async def handle_quota(context: PluginHandlerContext) -> None:
     actor_id = int(context.user_id)
     billing_id = resolve_billing_user_id(group_id, actor_id)
     balance = format_balance_text(credit_balance(billing_id))
-    if group_billing_is_shared(group_id, actor_id):
-        await context.finish(f"本群共享额度（QQ {billing_id}）：{balance}")
-    elif group_uses_shared_billing(group_id):
+    owner = group_billing_owner(group_id)
+    if owner is not None:
+        await context.finish(f"本群共享额度（QQ {owner}）：{balance}")
+    if group_uses_shared_billing(group_id):
         await context.finish(f"本群共享额度尚未绑定；你的额外额度：{balance}")
-    else:
-        await context.finish(f"你的额外额度：{balance}")
+    await context.finish(f"你的额外额度：{balance}")
 
 
 async def handle_group_bind(context: PluginHandlerContext) -> None:
