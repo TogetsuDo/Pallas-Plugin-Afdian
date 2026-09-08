@@ -85,6 +85,7 @@ __plugin_meta__ = PluginMetadata(
         "menu_data": [
             {
                 "func": "牛牛爱发电",
+                "group": "支持与额度",
                 "trigger_method": "on_command",
                 "trigger_scene": SCENE_BOTH,
                 "trigger_condition": "牛牛爱发电 / 画画额度说明",
@@ -94,6 +95,7 @@ __plugin_meta__ = PluginMetadata(
             },
             {
                 "func": "画画额度",
+                "group": "支持与额度",
                 "trigger_method": "on_command",
                 "trigger_scene": SCENE_BOTH,
                 "trigger_condition": "画画额度 / 画画次数",
@@ -103,6 +105,7 @@ __plugin_meta__ = PluginMetadata(
             },
             {
                 "func": "群共享额度",
+                "group": "群共享额度",
                 "trigger_method": "on_command",
                 "trigger_scene": SCENE_GROUP,
                 "trigger_condition": "绑定画画共享额度 / 解绑画画共享额度",
@@ -112,6 +115,7 @@ __plugin_meta__ = PluginMetadata(
             },
             {
                 "func": "共享额度维护",
+                "group": "后台维护",
                 "trigger_method": "on_command",
                 "trigger_scene": SCENE_PRIVATE,
                 "trigger_condition": "画画群绑定 <gid> <qq> / 画画群解绑 <gid>",
@@ -121,6 +125,7 @@ __plugin_meta__ = PluginMetadata(
             },
             {
                 "func": "用户额度查询",
+                "group": "后台维护",
                 "trigger_method": "on_command",
                 "trigger_scene": SCENE_PRIVATE,
                 "trigger_condition": "用户额度 <qq>",
@@ -130,6 +135,7 @@ __plugin_meta__ = PluginMetadata(
             },
             {
                 "func": "用户额度设置",
+                "group": "后台维护",
                 "trigger_method": "on_command",
                 "trigger_scene": SCENE_PRIVATE,
                 "trigger_condition": "用户额度设置 <qq> <n>",
