@@ -1,4 +1,4 @@
-# Afdian community plugin (`pallas-plugin-afdian`)
+# Afdian community plugin (`Pallas-Plugin-Afdian`)
 
 - 保持 L1：仅导入 `pallas.api.*`、NoneBot、FastAPI 与 Pydantic。
 - 所有持久化数据使用 `plugin_data_dir("afdian")`。

@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="社区插件" src="https://img.shields.io/badge/%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6-4B5563">
-  <img alt="版本" src="https://img.shields.io/github/v/tag/TogetsuDo/pallas-plugin-afdian?label=%E7%89%88%E6%9C%AC&color=2563EB">
+  <img alt="版本" src="https://img.shields.io/github/v/tag/TogetsuDo/Pallas-Plugin-Afdian?label=%E7%89%88%E6%9C%AC&color=2563EB">
 </p>
 
 ## 安装方式
@@ -16,7 +16,7 @@
 可在控制台插件商店安装，也可按社区插件目录放入 `local/plugins/afdian/`（目录名须与插件 ID `afdian` 一致，与仓库名无关）。
 
 ```bash
-git clone https://github.com/TogetsuDo/pallas-plugin-afdian.git local/plugins/afdian
+git clone https://github.com/TogetsuDo/Pallas-Plugin-Afdian.git local/plugins/afdian
 ```
 
 装好后重启 Bot（或热加载社区插件）。未启用时，画画等只走免费日限，**不会**出现付费引导文案。
