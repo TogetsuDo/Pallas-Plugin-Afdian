@@ -90,7 +90,7 @@ async def handle_promo(context: PluginHandlerContext) -> None:
             message += "\n"
         message += page
     if not message:
-        await context.finish("页面暂未配置，请联系管理员。")
+        await context.finish("支持页还没配置好，请联系管理员。")
     await context.finish(message)
 
 async def handle_quota(context: PluginHandlerContext) -> None:
@@ -111,7 +111,7 @@ async def handle_group_bind(context: PluginHandlerContext) -> None:
     if group_id is None:
         await context.finish("请在群内使用此命令。")
     if not group_uses_shared_billing(group_id):
-        await context.finish("本群未启用共享额度。")
+        await context.finish("本群暂未开放共享额度。")
     actor_id = int(context.user_id)
     owner = group_billing_owner(group_id)
     if owner is not None and owner != actor_id:
@@ -144,7 +144,7 @@ async def handle_group_unbind(context: PluginHandlerContext) -> None:
 async def handle_group_admin_bind(context: PluginHandlerContext) -> None:
     args = _args(context, "画画群绑定")
     if len(args) != 2 or not all(value.isdigit() for value in args):
-        await context.finish("用法：画画群绑定 <gid> <qq>")
+        await context.finish("用法：画画群绑定 <群号> <QQ号>")
     group_id, owner_id = map(int, args)
     if not group_uses_shared_billing(group_id):
         await context.finish("该群未启用共享额度。")
@@ -161,7 +161,7 @@ async def handle_group_admin_bind(context: PluginHandlerContext) -> None:
 async def handle_group_admin_unbind(context: PluginHandlerContext) -> None:
     args = _args(context, "画画群解绑")
     if len(args) != 1 or not args[0].isdigit():
-        await context.finish("用法：画画群解绑 <gid>")
+        await context.finish("用法：画画群解绑 <群号>")
     group_id = int(args[0])
     await context.finish(
         f"已{'解除' if await unbind_group(group_id) else '确认未存在'}群 {group_id} 的共享额度绑定。"
@@ -171,7 +171,7 @@ async def handle_group_admin_unbind(context: PluginHandlerContext) -> None:
 async def handle_user_quota(context: PluginHandlerContext) -> None:
     args = _args(context, "用户额度")
     if len(args) != 1 or not args[0].isdigit():
-        await context.finish("用法：用户额度 <qq>")
+        await context.finish("用法：用户额度 <QQ号>")
     user_id = int(args[0])
     await context.finish(
         f"QQ {user_id}：{format_balance_text(credit_balance(user_id))}"
@@ -181,7 +181,7 @@ async def handle_user_quota(context: PluginHandlerContext) -> None:
 async def handle_user_quota_set(context: PluginHandlerContext) -> None:
     args = _args(context, "用户额度设置")
     if len(args) != 2 or not args[0].isdigit():
-        await context.finish("用法：用户额度设置 <qq> <n>")
+        await context.finish("用法：用户额度设置 <QQ号> <次数>")
     try:
         balance = int(args[1])
     except ValueError:

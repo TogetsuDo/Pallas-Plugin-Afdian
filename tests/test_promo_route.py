@@ -66,5 +66,5 @@ def test_maintenance_commands_are_documented_and_routable() -> None:
     assert "用户额度" in prefixes
     assert "用户额度设置" in prefixes
     assert any(
-        item["trigger_condition"] == "用户额度设置 <qq> <n>" for item in menu_data
+        item["trigger_condition"] == "用户额度设置 <QQ号> <次数>" for item in menu_data
     )
